@@ -11,7 +11,7 @@ let collection
 api.use(express.static("public"))
 api.set("view engine","ejs")
 api.use(express.urlencoded({extended:true}))
-api.use(express.static("views"))
+
 api.get("/index",(req,res)=>{
     res.render("index.ejs")
 })
