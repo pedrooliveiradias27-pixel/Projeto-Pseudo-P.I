@@ -1,0 +1,18 @@
+# Configuração de deploy no Render (https://render.com).
+# Commit este arquivo junto com o projeto — o .env NUNCA vai para o GitHub.
+# Passo a passo: veja a seção "Publicar no Render" no README.
+services:
+  - type: web
+    name: crud-mongo-simples
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /show
+    envVars:
+      # Cole a sua connection string do MongoDB Atlas.
+      # No painel do Render: Environment → Add Environment Variable
+      - key: DATABASE_URL
+        sync: false
+      - key: NODE_VERSION
+        value: "22"
