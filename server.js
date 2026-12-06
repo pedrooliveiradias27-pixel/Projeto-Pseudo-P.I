@@ -62,7 +62,7 @@ async function iniciar(){
     const db = client.db("Guardalink")
     collection = db.collection("crud")
     console.log("Conectado ao banco de dados")
-    const port = process.env.PORT || 3000
+   const port = process.env.PORT || 3000
     api.listen(port,function(){
         console.log(`Servidor rodando na porta ${port}`)
     }
